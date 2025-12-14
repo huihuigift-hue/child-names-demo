@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字小报生成器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>儿童识字小报生成器</h1>
+            <p class="subtitle">为5-9岁儿童创建有趣的识字学习材料</p>
+        </header>
+
+        <!-- API密钥设置 -->
+        <div class="api-key-section" id="apiKeySection">
+            <h3>API密钥设置</h3>
+            <div class="input-group">
+                <input type="password" id="apiKeyInput" placeholder="请输入您的Nano Banana Pro API密钥">
+                <button id="saveApiKey" class="btn btn-primary">保存密钥</button>
+            </div>
+            <p class="help-text">获取API密钥：<a href="https://kie.ai/api-key" target="_blank">https://kie.ai/api-key</a></p>
+        </div>
+
+        <!-- 主要内容区 -->
+        <div class="main-content" id="mainContent" style="display: none;">
+            <!-- 输入表单 -->
+            <div class="input-section">
+                <h3>创建识字小报</h3>
+                <div class="input-group">
+                    <label for="theme">主题/场景：</label>
+                    <input type="text" id="theme" placeholder="例如：超市、医院、公园、学校">
+                </div>
+                <div class="input-group">
+                    <label for="title">小报标题：</label>
+                    <input type="text" id="title" placeholder="例如：《走进超市》《快乐医院》">
+                </div>
+                <button id="generateBtn" class="btn btn-success">生成识字小报</button>
+            </div>
+
+            <!-- 加载提示 -->
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>正在生成中，请稍候...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- 生成结果 -->
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h3>生成结果</h3>
+                <div class="result-image">
+                    <img id="generatedImage" alt="儿童识字小报">
+                </div>
+                <div class="result-actions">
+                    <a id="downloadLink" download="literacy-newspaper.png" class="btn btn-primary">
+                        下载图片
+                    </a>
+                    <button id="newGenerate" class="btn btn-secondary">生成新的小报</button>
+                </div>
+            </div>
+
+            <!-- 提示词预览 -->
+            <div class="prompt-preview" id="promptPreview" style="display: none;">
+                <h4>使用的提示词：</h4>
+                <pre id="promptContent"></pre>
+            </div>
+        </div>
+
+        <!-- 常用主题示例 -->
+        <div class="examples">
+            <h3>常用主题示例</h3>
+            <div class="example-grid">
+                <div class="example-card" data-theme="超市" data-title="《走进超市》">
+                    <h4>超市</h4>
+                    <p>学习超市相关词汇</p>
+                </div>
+                <div class="example-card" data-theme="医院" data-title="《医院探秘》">
+                    <h4>医院</h4>
+                    <p>认识医院环境和物品</p>
+                </div>
+                <div class="example-card" data-theme="公园" data-title="《公园乐趣》">
+                    <h4>公园</h4>
+                    <p>探索公园的自然景观</p>
+                </div>
+                <div class="example-card" data-theme="学校" data-title="《快乐校园》">
+                    <h4>学校</h4>
+                    <p>熟悉校园学习环境</p>
+                </div>
+                <div class="example-card" data-theme="动物园" data-title="《动物朋友》">
+                    <h4>动物园</h4>
+                    <p>认识各种可爱动物</p>
+                </div>
+                <div class="example-card" data-theme="交通" data-title="《交通安全》">
+                    <h4>交通</h4>
+                    <p>学习交通工具和规则</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 错误提示 -->
+    <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+        <button class="toast-close" onclick="hideToast()">×</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
